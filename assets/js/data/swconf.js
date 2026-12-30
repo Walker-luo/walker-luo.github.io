@@ -12,8 +12,10 @@ const swconf = {
     resources: [
       '{{ "/assets/css/:THEME.css" | replace: ':THEME', site.theme | relative_url }}',
       '{{ "/" | relative_url }}',
+      '{{ "/en/" | relative_url }}',
       {% for tab in site.tabs %}
         '{{- tab.url | relative_url -}}',
+        '{{- tab.url | locale_path: "en" | relative_url -}}',
       {% endfor %}
 
       {% assign cache_list = site.static_files | where: 'swcache', true %}
@@ -34,6 +36,8 @@ const swconf = {
 
       {%- comment -%} URLs containing the following prefixes will not be cached. {%- endcomment -%}
       urlPrefixes: [
+        'https://api.github.com/',
+        'https://bsz.iirose.cn/',
         {% if site.analytics.goatcounter.id != nil and site.pageviews.provider == 'goatcounter' %}
           'https://{{ site.analytics.goatcounter.id }}.goatcounter.com/counter/'
         {% endif %}

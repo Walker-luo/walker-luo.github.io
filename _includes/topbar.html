@@ -6,7 +6,7 @@
     class="d-flex align-items-center justify-content-between px-lg-3 h-100"
   >
     <nav id="breadcrumb" aria-label="Breadcrumb">
-      {% assign paths = page.url | split: '/' %}
+      {% assign paths = page.original_url | split: '/' %}
 
       {% if paths.size == 0 or page.layout == 'home' %}
         <!-- index page -->
@@ -16,7 +16,7 @@
         {% for item in paths %}
           {% if forloop.first %}
             <span>
-              <a href="{{ '/' | relative_url }}">
+              <a href="{{ '/' | locale_path: include.lang | relative_url }}">
                 {{- site.data.locales[include.lang].tabs.home | capitalize -}}
               </a>
             </span>
@@ -30,7 +30,7 @@
 
           {% elsif page.layout == 'category' or page.layout == 'tag' %}
             <span>
-              <a href="{{ item | append: '/' | relative_url }}">
+              <a href="{{ item | prepend: '/' | append: '/' | locale_path: include.lang | relative_url }}">
                 {{- site.data.locales[include.lang].tabs[item] | default: page.title -}}
               </a>
             </span>
@@ -40,7 +40,7 @@
     </nav>
     <!-- endof #breadcrumb -->
 
-    <button type="button" id="sidebar-trigger" class="btn btn-link">
+    <button type="button" id="sidebar-trigger" aria-label="{{ site.data.locales[include.lang].menu }}" class="btn btn-link">
       <i class="fas fa-bars fa-fw"></i>
     </button>
 
@@ -48,14 +48,22 @@
       {% if page.layout == 'home' %}
         {{- site.data.locales[include.lang].title | default: site.title -}}
       {% elsif page.collection == 'tabs' or page.layout == 'page' %}
-        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
+        {%- capture tab_key -%}{{ page.original_url | split: '/' }}{%- endcapture -%}
         {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
       {% else %}
         {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
       {% endif %}
     </div>
 
-    <button type="button" id="search-trigger" class="btn btn-link">
+    {% if page.original_url %}
+      {% if include.lang == 'en' %}
+        <a class="language-switch" lang="zh-CN" hreflang="zh-CN" href="{{ page.original_url | relative_url }}">中文</a>
+      {% else %}
+        <a class="language-switch" lang="en" hreflang="en" href="{{ page.original_url | locale_path: 'en' | relative_url }}">English</a>
+      {% endif %}
+    {% endif %}
+
+    <button type="button" id="search-trigger" aria-label="{{ site.data.locales[include.lang].search.hint }}" class="btn btn-link">
       <i class="fas fa-search fa-fw"></i>
     </button>
 
@@ -65,7 +73,7 @@
         class="form-control"
         id="search-input"
         type="search"
-        aria-label="search"
+        aria-label="{{ site.data.locales[include.lang].search.hint }}"
         autocomplete="off"
         placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
       >

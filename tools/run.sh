@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 #
-# Run jekyll serve and then launch the site
+# Serve the site with live reload.
+set -eu
 
-prod=false
-command="bundle exec jekyll s -l"
 host="127.0.0.1"
 
 help() {
@@ -21,11 +20,11 @@ while (($#)); do
   opt="$1"
   case $opt in
   -H | --host)
-    host="$2"
+    host="${2:?Missing host after $opt}"
     shift 2
     ;;
   -p | --production)
-    prod=true
+    export JEKYLL_ENV=production
     shift
     ;;
   -h | --help)
@@ -40,15 +39,12 @@ while (($#)); do
   esac
 done
 
-command="$command -H $host"
+cd "$(dirname "$0")/.."
+source tools/ruby-env.sh
 
-if $prod; then
-  command="JEKYLL_ENV=production $command"
-fi
-
+args=(serve --livereload --host "$host")
 if [ -e /proc/1/cgroup ] && grep -q docker /proc/1/cgroup; then
-  command="$command --force_polling"
+  args+=(--force_polling)
 fi
 
-echo -e "\n> $command\n"
-eval "$command"
+exec bundle exec jekyll "${args[@]}"

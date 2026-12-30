@@ -51,6 +51,8 @@ notification:
 # ----- Posts related labels -----
 
 post:
+  pin_prompt: 置顶
+  original: 本文以英文撰写。
   written_by: 作者
   posted: 发表于
   updated: 更新于
@@ -81,3 +83,15 @@ df:
 categories:
   category_measure: 个分类
   post_measure: 篇文章
+
+comments:
+  title: 文章评论
+  info: 使用 GitHub 账号公开留言。中英文版共享评论，首次留言请保留预填的标题。
+  start: 在 GitHub 留言
+  reply: 在 GitHub 回复
+  view: 查看全部讨论
+  empty: 还没有评论。
+  error: 暂时无法加载评论，请前往 GitHub 查看。
+
+menu: 菜单
+site_views: 全站浏览量

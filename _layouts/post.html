@@ -82,7 +82,9 @@ script_includes:
 
         <div>
           <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
+          {% if site.pageviews.provider == 'busuanzi' and jekyll.environment == 'production' %}
+            <span hidden><em data-views="page_pv"></em> {{ site.data.locales[lang].post.pageview_measure }}</span>
+          {% elsif site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
             <span>
               <em id="pageviews">
                 <i class="fas fa-spinner fa-spin small"></i>
@@ -122,7 +124,12 @@ script_includes:
     </dialog>
   {% endif %}
 
-  <div class="content">
+  {% assign body_lang = page.body_lang | default: site.lang %}
+  {% assign body_text = content | strip %}
+  <div class="content" lang="{{ body_lang }}">
+    {% if body_lang != lang and body_text != empty %}
+      <p class="text-muted small" lang="{{ lang }}">{{ site.data.locales[lang].post.original }}</p>
+    {% endif %}
     {{ content }}
   </div>
 
@@ -132,7 +139,7 @@ script_includes:
       <div class="post-meta mb-3">
         <i class="far fa-folder-open fa-fw me-1"></i>
         {% for category in page.categories %}
-          <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
+          <a href="{{ '/categories/' | locale_path: lang | relative_url }}{{ category | slugify | url_encode }}/">{{ category }}</a>
           {%- unless forloop.last -%},{%- endunless -%}
         {% endfor %}
       </div>
@@ -144,7 +151,7 @@ script_includes:
         <i class="fa fa-tags fa-fw me-1"></i>
         {% for tag in page.tags %}
           <a
-            href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
+            href="{{ '/tags/' | locale_path: lang | relative_url }}{{ tag | slugify | url_encode }}/"
             class="post-tag no-text-decoration"
           >
             {{- tag -}}

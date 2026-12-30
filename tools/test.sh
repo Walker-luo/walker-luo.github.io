@@ -86,4 +86,6 @@ while (($#)); do
   esac
 done
 
+cd "$(dirname "$0")/.."
+source tools/ruby-env.sh
 main

@@ -29,9 +29,9 @@
       {% for item in update_list %}
         {% assign index = item | split: '::' | last | plus: 0 %}
         {% assign post = site.posts[index] %}
-        {% assign url = post.url | relative_url %}
+        {% assign url = post.url | locale_path: include.lang | relative_url %}
         <li class="text-truncate lh-lg">
-          <a href="{{ url }}">{{ post.title }}</a>
+          <a href="{{ url }}">{{ post | post_title: include.lang | escape }}</a>
         </li>
       {% endfor %}
     </ul>

@@ -2,6 +2,8 @@
 
 # ----- Commons label -----
 
+tagline: Notes on Linux, CTFs and building this site
+
 layout:
   post: Post
   category: Category
@@ -52,6 +54,8 @@ notification:
 # ----- Posts related labels -----
 
 post:
+  pin_prompt: Pinned
+  original: This article is available in Chinese.
   written_by: By
   posted: Posted
   updated: Updated
@@ -89,3 +93,15 @@ categories:
   post_measure:
     singular: post
     plural: posts
+
+comments:
+  title: Comments
+  info: Comments are public on GitHub and shared across languages. Keep the prefilled title when starting a thread.
+  start: Comment on GitHub
+  reply: Reply on GitHub
+  view: View discussion
+  empty: No comments yet.
+  error: Comments could not be loaded. View the discussion on GitHub.
+
+menu: Menu
+site_views: Site views

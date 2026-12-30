@@ -54,6 +54,10 @@ layout: compress
               {% include {{ _include_path }} lang=lang %}
             {% endfor %}
 
+            {% if page.layout == 'post' and page.comments and site.comments.provider == 'issues' %}
+              {% include comments/issues.html %}
+            {% endif %}
+
             {% include_cached footer.html lang=lang %}
           </div>
         </div>

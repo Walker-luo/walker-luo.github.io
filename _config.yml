@@ -6,7 +6,7 @@ theme: jekyll-theme-chirpy
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
-lang: en # zh -> Chinese
+lang: zh-CN
 
 # Change to your timezone › https://kevinnovak.github.io/Time-Zone-Picker
 timezone: Asia/Shanghai
@@ -16,10 +16,11 @@ timezone: Asia/Shanghai
 
 title: Walker-luo # the main title
 
-tagline: Walker-luo's personal web page # it will display as the subtitle
+tagline: Linux、CTF 与建站笔记 # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  Share some useful skills and solution to common problems
+  Luo 的个人技术博客，记录 Linux 命令、CTF 学习与使用 Jekyll 搭建个人网站的经验。
+description_en: Luo’s notes on Linux, CTF challenges and building a personal website with Jekyll.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -73,7 +74,7 @@ analytics:
 
 # Page views settings
 pageviews:
-  provider: # now only supports 'goatcounter'
+  provider: busuanzi # busuanzi, goatcounter, or blank to disable
 
 # Prefer color scheme setting.
 #
@@ -107,10 +108,11 @@ social_preview_image: # string, local or CORS resources
 # boolean type, the global switch for TOC in posts.
 toc: true
 
-#TODO 帖子评论设置
 comments:
   # Global switch for the post-comment system. Keeping it empty means disabled.
-  provider: # [disqus | utterances | giscus]
+  provider: issues # [issues | disqus | utterances | giscus]
+  issues:
+    repo: Walker-luo/walker-luo.github.io
   # The provider options are as follows:
   disqus:
     shortname: # fill with the Disqus shortname. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname

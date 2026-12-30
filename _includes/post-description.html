@@ -5,7 +5,9 @@
 {%- assign max_length = include.max_length | default: 200 -%}
 
 {%- capture description -%}
-{%- if post.description -%}
+{%- if page.lang == "en" and post.description_en -%}
+  {{- post.description_en -}}
+{%- elsif post.description -%}
   {{- post.description -}}
 {%- else -%}
   {% comment %}

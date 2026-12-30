@@ -1,0 +1,18 @@
+{% assign labels = site.data.locales[lang].comments %}
+{% assign repo = site.comments.issues.repo %}
+{% capture thread %}Blog {{ page.date | date: '%Y-%m-%d' }} · {{ page.original_url | url_decode }}{% endcapture %}
+{% capture query %}is:issue in:title "{{ thread }}"{% endcapture %}
+<section id="comments" aria-labelledby="comments-heading" data-repo="{{ repo | escape }}"
+  data-thread="{{ thread | escape }}" data-query="{{ query | escape }}"
+  data-empty="{{ labels.empty | escape }}" data-error="{{ labels.error | escape }}"
+  data-reply="{{ labels.reply | escape }}">
+  <h2 id="comments-heading">{{ labels.title }}</h2>
+  <p class="text-muted small">{{ labels.info }}</p>
+  <p role="status" class="text-muted"></p>
+  <ol class="list-unstyled"></ol>
+  <div class="comment-actions">
+    <a class="comment-link" href="https://github.com/{{ repo }}/issues/new?template=post-comment.md&amp;title={{ thread | url_encode }}" target="_blank" rel="noopener noreferrer">{{ labels.start }}</a>
+    <a class="thread-link" href="https://github.com/{{ repo }}/issues?q={{ query | url_encode }}" target="_blank" rel="noopener noreferrer">{{ labels.view }}</a>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/comments.js' | relative_url }}"></script>
