@@ -6,13 +6,15 @@ layout: null
 <html lang="{{ lang }}">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src {{ site.data.private_notes.worker }}">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ site.data.locales[lang].tabs.private }} · {{ site.title }}</title>
     <link rel="stylesheet" href="{{ '/assets/css/private.css' | relative_url }}">
-    <script defer src="{{ '/assets/js/private.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/private-login.js' | relative_url }}"
+            data-worker="{{ site.data.private_notes.worker | escape }}"
+            data-client="{{ site.data.private_notes.client_id | escape }}"></script>
   </head>
   <body>
     <header>
@@ -34,27 +36,12 @@ layout: null
         </svg>
         <h1>{{ site.data.locales[lang].tabs.private }}</h1>
         {% if lang == 'en' %}
-          <p>Only Walker-luo can read these notes. Use a fine-grained GitHub token with read access to the notes repository.</p>
+          <p>Sign in as Walker-luo to read these notes. They lock after 10 minutes of inactivity.</p>
         {% else %}
-          <p>仅限 Walker-luo 本人阅读。请使用仅授权给笔记仓库的 GitHub 细粒度只读令牌。</p>
+          <p>仅限 Walker-luo 本人阅读。连续 10 分钟无操作，笔记会自动锁定。</p>
         {% endif %}
-        <form autocomplete="off">
-          <label for="token">{% if lang == 'en' %}GitHub token{% else %}GitHub 令牌{% endif %}</label>
-          <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" required disabled>
-          <button type="submit" disabled>{% if lang == 'en' %}Unlock notes{% else %}解锁笔记{% endif %}</button>
-          <p role="alert"></p>
-        </form>
-        <details>
-          <summary>{% if lang == 'en' %}How do I create a read-only token?{% else %}首次使用，如何创建只读令牌？{% endif %}</summary>
-          {% assign token_url = 'https://github.com/settings/personal-access-tokens/new?name=Private+notes&target_name=Walker-luo&expires_in=30&contents=read' %}
-          {% if lang == 'en' %}
-            <p><a href="{{ token_url | escape }}" target="_blank" rel="noopener noreferrer">Create a fine-grained token on GitHub</a>. Choose <b>Only select repositories</b> and select only <b>walker-private-notes</b>. Grant <b>Contents → Read-only</b> and the required metadata access. Set an expiry.</p>
-            <p>Keep it in your password manager. This page sends it only to GitHub’s API and does not save it. The notes lock after 10 minutes of inactivity.</p>
-          {% else %}
-            <p><a href="{{ token_url | escape }}" target="_blank" rel="noopener noreferrer">在 GitHub 创建细粒度令牌</a>。选择 <b>Only select repositories</b>，只勾选 <b>walker-private-notes</b>。除必需的 Metadata 权限外，只授予 <b>Contents → Read-only</b>，并设置有效期。</p>
-            <p>建议用密码管理器保管令牌。此页只把令牌发给 GitHub API，不会保存它。连续 10 分钟无操作会自动锁定。</p>
-          {% endif %}
-        </details>
+        <button id="login" disabled>{% if lang == 'en' %}Sign in with GitHub{% else %}使用 GitHub 登录{% endif %}</button>
+        <p role="alert"></p>
         <noscript>{% if lang == 'en' %}Enable JavaScript to unlock.{% else %}请启用 JavaScript 后再解锁。{% endif %}</noscript>
       </section>
       <section id="reader" hidden>

@@ -14,6 +14,7 @@ const swconf = {
       '{{ "/" | relative_url }}',
       '{{ "/en/" | relative_url }}',
       {% for tab in site.tabs %}
+        {% if tab.layout == 'private' %}{% continue %}{% endif %}
         '{{- tab.url | relative_url -}}',
         '{{- tab.url | locale_path: "en" | relative_url -}}',
       {% endfor %}
@@ -27,6 +28,7 @@ const swconf = {
     interceptor: {
       {%- comment -%} URLs containing the following paths will not be cached. {%- endcomment -%}
       paths: [
+        '/private/', '/en/private/',
         {% for path in site.pwa.cache.deny_paths %}
           {% unless path == empty %}
             '{{ path | relative_url }}'{%- unless forloop.last -%},{%- endunless -%}

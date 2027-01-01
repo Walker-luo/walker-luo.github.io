@@ -41,24 +41,19 @@ header img { border-radius: 50%; }
 #gate { max-width: 26rem; margin: clamp(2.8rem, 12vh, 8rem) auto; }
 h1 { line-height: 1.3; margin: .6em 0 .4em; font-size: 2rem; }
 p { margin: .6rem 0 1rem; }
-#gate p, details { color: var(--muted); }
-form { margin: 1.5rem 0 1rem; }
-label { font-weight: 600; }
-input, button {
+#gate p { color: var(--muted); }
+button {
   font: inherit;
   padding: .55rem 1rem;
   border: 1px solid var(--line);
   border-radius: .5rem;
   box-sizing: border-box;
 }
-input, form button { width: 100%; margin-top: .55rem; }
-input { background: var(--paper); color: inherit; }
+#login { width: 100%; margin-top: .55rem; }
 button { cursor: pointer; background: var(--action); color: white; border-color: var(--action); }
 button:hover { filter: brightness(1.15); }
 button:disabled { opacity: .65; cursor: wait; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-details { font-size: .94rem; }
-summary { color: var(--link); cursor: pointer; }
 #gate [role="alert"] { color: var(--error); }
 article { margin-top: 2rem; outline: none; overflow-x: auto; }
 pre, blockquote { margin: 1rem 0; border-left: 3px solid var(--line); padding-left: 1rem; }
