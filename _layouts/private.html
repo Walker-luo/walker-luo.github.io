@@ -1,0 +1,71 @@
+---
+layout: null
+---
+{% include lang.html %}
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.data.locales[lang].tabs.private }} · {{ site.title }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/private.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/private.js' | relative_url }}"></script>
+  </head>
+  <body>
+    <header>
+      <a href="{{ '/' | locale_path: lang | relative_url }}">
+        <img src="{{ site.avatar | relative_url }}" width="34" height="34" alt="">
+        {{ site.title }}
+      </a>
+      {% if lang == 'en' %}
+        <a href="{{ '/private/' | relative_url }}" lang="zh-CN">中文</a>
+      {% else %}
+        <a href="{{ '/en/private/' | relative_url }}" lang="en">English</a>
+      {% endif %}
+    </header>
+    <main>
+      <section id="gate">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="6" y="16" width="28" height="21" rx="5"/>
+          <path d="M12 16V11a8 8 0 0 1 16 0v5M20 24v5" stroke-linecap="round"/>
+        </svg>
+        <h1>{{ site.data.locales[lang].tabs.private }}</h1>
+        {% if lang == 'en' %}
+          <p>Only Walker-luo can read these notes. Use a fine-grained GitHub token with read access to the notes repository.</p>
+        {% else %}
+          <p>仅限 Walker-luo 本人阅读。请使用仅授权给笔记仓库的 GitHub 细粒度只读令牌。</p>
+        {% endif %}
+        <form autocomplete="off">
+          <label for="token">{% if lang == 'en' %}GitHub token{% else %}GitHub 令牌{% endif %}</label>
+          <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" required disabled>
+          <button type="submit" disabled>{% if lang == 'en' %}Unlock notes{% else %}解锁笔记{% endif %}</button>
+          <p role="alert"></p>
+        </form>
+        <details>
+          <summary>{% if lang == 'en' %}How do I create a read-only token?{% else %}首次使用，如何创建只读令牌？{% endif %}</summary>
+          {% assign token_url = 'https://github.com/settings/personal-access-tokens/new?name=Private+notes&target_name=Walker-luo&expires_in=30&contents=read' %}
+          {% if lang == 'en' %}
+            <p><a href="{{ token_url | escape }}" target="_blank" rel="noopener noreferrer">Create a fine-grained token on GitHub</a>. Choose <b>Only select repositories</b> and select only <b>walker-private-notes</b>. Grant <b>Contents → Read-only</b> and the required metadata access. Set an expiry.</p>
+            <p>Keep it in your password manager. This page sends it only to GitHub’s API and does not save it. The notes lock after 10 minutes of inactivity.</p>
+          {% else %}
+            <p><a href="{{ token_url | escape }}" target="_blank" rel="noopener noreferrer">在 GitHub 创建细粒度令牌</a>。选择 <b>Only select repositories</b>，只勾选 <b>walker-private-notes</b>。除必需的 Metadata 权限外，只授予 <b>Contents → Read-only</b>，并设置有效期。</p>
+            <p>建议用密码管理器保管令牌。此页只把令牌发给 GitHub API，不会保存它。连续 10 分钟无操作会自动锁定。</p>
+          {% endif %}
+        </details>
+        <noscript>{% if lang == 'en' %}Enable JavaScript to unlock.{% else %}请启用 JavaScript 后再解锁。{% endif %}</noscript>
+      </section>
+      <section id="reader" hidden>
+        <nav>
+          <a href="https://github.com/Walker-luo/walker-private-notes" target="_blank" rel="noopener noreferrer">
+            {% if lang == 'en' %}Open in GitHub{% else %}在 GitHub 中打开{% endif %}
+          </a>
+          <button id="lock">{% if lang == 'en' %}Lock{% else %}锁定{% endif %}</button>
+        </nav>
+        <article tabindex="-1"></article>
+      </section>
+    </main>
+  </body>
+</html>
