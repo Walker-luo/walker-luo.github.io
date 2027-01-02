@@ -60,3 +60,42 @@ pre, blockquote { margin: 1rem 0; border-left: 3px solid var(--line); padding-le
 pre { overflow: auto; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: .3rem .65rem; }
+#reader nav {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .85rem 0;
+}
+#reader nav > :first-child, #preview { margin-right: auto; }
+#reader button { padding: .32rem .85rem; }
+#reader button:disabled { cursor: default; }
+button.quiet { color: var(--link); border-color: var(--line); background: transparent; }
+button.quiet:hover { background: color-mix(in srgb, var(--link) 8%, transparent); }
+#status, #editor small { color: var(--muted); font-size: .92rem; }
+#status:empty { display: none; }
+#status.error { color: var(--error); }
+#editor label { display: block; font-weight: 600; margin: 1rem 0 .4rem; }
+#markdown {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 15rem;
+  height: 56vh;
+  resize: vertical;
+  padding: 1rem;
+  margin-bottom: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font: 1rem/1.65 ui-monospace, monospace;
+  color: inherit;
+  background: var(--paper);
+  tab-size: 2;
+}
+#conflict summary { cursor: pointer; color: var(--link); }
+#conflict pre { white-space: pre-wrap; max-height: 35vh; }
+@media (max-width: 420px) {
+  #reader button { padding: .45rem .5rem; font-size: .95rem; }
+  #reader nav { gap: .3rem; }
+}

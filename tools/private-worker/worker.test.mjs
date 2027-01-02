@@ -59,3 +59,77 @@ for (const [name, overrides, status, count] of [
     assert.match(response.headers.get('Cache-Control'), /no-store/);
   });
 }
+
+const keys = {
+  ...env, SESSION_KEY: btoa('s'.repeat(32)), DRAFT_KEY: btoa('d'.repeat(32))
+};
+const sha = 'c'.repeat(40);
+const text = '第一行 🌱\n\n# 标题\n';
+
+async function call(route, data) {
+  const req = request(data);
+  return worker.fetch(new Request('https://example.org/' + route, req), keys);
+}
+
+function mockEditor(t) {
+  const state = { puts: [], repo, user: repo.owner.id };
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.startsWith('https://github.com/login/oauth/')) return Response.json({ access_token: 'private-token' });
+    assert.equal(options.headers.Authorization, 'Bearer private-token');
+    if (url.endsWith('/user')) return Response.json({ id: state.user });
+    if (url.endsWith('/walker-private-notes')) return Response.json(state.repo);
+    assert.equal(url, 'https://api.github.com/repos/Walker-luo/walker-private-notes/contents/README.md');
+    if (options.method === 'GET') return Response.json({
+      type: 'file', sha, encoding: 'base64', content: Buffer.from(text).toString('base64')
+    });
+    assert.equal(options.method, 'PUT');
+    const put = JSON.parse(options.body);
+    state.puts.push(put);
+    if (put.sha !== sha) return new Response(null, { status: 409 });
+    return Response.json({ content: { sha: 'd'.repeat(40) } });
+  });
+  return state;
+}
+
+test('read, renew and save UTF-8 to README only, without exposing GitHub credentials', async t => {
+  const state = mockEditor(t);
+  const opened = await (await call('open', body)).json();
+  assert.equal(opened.text, text);
+  assert.ok(!JSON.stringify(opened).includes('private-token'));
+  const { session } = await (await call('renew', { session: opened.session })).json();
+  const update = text.repeat(1500);
+  const saved = await call('save', { session, sha, text: update, path: 'other.md', branch: 'other' });
+  assert.equal(saved.status, 200);
+  assert.equal((await saved.json()).sha, 'd'.repeat(40));
+  assert.deepEqual(state.puts, [{ message: 'docs: update private notes', sha, content: Buffer.from(update).toString('base64') }]);
+});
+
+test('reject missing, changed or expired sessions and validate repository on each write', async t => {
+  const state = mockEditor(t);
+  const { session } = await (await call('open', body)).json();
+  const save = data => call('save', { session, sha, text, ...data });
+  assert.equal((await save({session: ''})).status, 401);
+  assert.equal((await save({session: session.slice(0, 18) + '!' + session.slice(19)})).status, 401);
+  assert.equal((await save({sha: null})).status, 400);
+  assert.equal((await save({text: '字'.repeat(360000)})).status, 413);
+  state.user = 1;
+  assert.equal((await save()).status, 403);
+  state.user = repo.owner.id;
+  state.repo = { ...repo, private: false };
+  assert.equal((await save()).status, 403);
+  state.repo = repo;
+  const now = Date.now();
+  t.mock.method(Date, 'now', () => now + 600001);
+  assert.equal((await save()).status, 401);
+  assert.equal(state.puts.length, 0);
+});
+
+test('preserve the caller revision on conflicts and never overwrite automatically', async t => {
+  const state = mockEditor(t);
+  const { session } = await (await call('open', body)).json();
+  const saved = await call('save', { session, sha: 'f'.repeat(40), text });
+  assert.equal(saved.status, 409);
+  const latest = await (await call('latest', {session})).json();
+  assert.equal(latest.sha, sha);
+  assert.equal(state.puts.length, 1);
+});

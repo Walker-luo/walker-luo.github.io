@@ -11,8 +11,9 @@ layout: null
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ site.data.locales[lang].tabs.private }} · {{ site.title }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/private.css' | relative_url }}">
-    <script defer src="{{ '/assets/js/private-login.js' | relative_url }}"
+    <link rel="stylesheet" href="{{ '/assets/css/private.css?v=2' | relative_url }}">
+    <script defer src="{{ '/assets/js/marked/marked-18.4.5.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/private-login.js?v=2' | relative_url }}"
             data-worker="{{ site.data.private_notes.worker | escape }}"
             data-client="{{ site.data.private_notes.client_id | escape }}"></script>
   </head>
@@ -46,11 +47,24 @@ layout: null
       </section>
       <section id="reader" hidden>
         <nav>
-          <a href="https://github.com/Walker-luo/walker-private-notes" target="_blank" rel="noopener noreferrer">
-            {% if lang == 'en' %}Open in GitHub{% else %}在 GitHub 中打开{% endif %}
-          </a>
-          <button id="lock">{% if lang == 'en' %}Lock{% else %}锁定{% endif %}</button>
+          <strong id="heading">{{ site.data.locales[lang].tabs.private }}</strong>
+          <button id="edit">{% if lang == 'en' %}Edit{% else %}编辑{% endif %}</button>
+          <button id="preview" class="quiet" hidden>{% if lang == 'en' %}Preview{% else %}预览{% endif %}</button>
+          <button id="cancel" class="quiet" hidden>{% if lang == 'en' %}Cancel{% else %}取消{% endif %}</button>
+          <button id="save" hidden>{% if lang == 'en' %}Save{% else %}保存{% endif %}</button>
+          <button id="lock" class="quiet">{% if lang == 'en' %}Lock{% else %}锁定{% endif %}</button>
         </nav>
+        <p id="status" role="status"></p>
+        <details id="conflict" hidden>
+          <summary>{% if lang == 'en' %}Compare with the latest saved version{% else %}对照仓库中的最新版本{% endif %}</summary>
+          <pre></pre>
+          <button id="merge">{% if lang == 'en' %}I’ve merged the changes{% else %}我已手动合并修改{% endif %}</button>
+        </details>
+        <div id="editor" hidden>
+          <label for="markdown">Markdown</label>
+          <textarea id="markdown" autocomplete="off" autocapitalize="off" spellcheck="false" rows="19"></textarea>
+          <small>{% if lang == 'en' %}Save with Ctrl / ⌘ + S. Unsaved drafts stay in this tab only.{% else %}按 Ctrl / ⌘ + S 保存。未保存的草稿仅保留在当前标签页。{% endif %}</small>
+        </div>
         <article tabindex="-1"></article>
       </section>
     </main>
